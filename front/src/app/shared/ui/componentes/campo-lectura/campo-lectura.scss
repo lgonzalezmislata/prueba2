@@ -1,0 +1,30 @@
+.c-campo-lectura {
+  // Tokens de diseño
+  --campo-lectura-color-etiqueta: var(--mlt-sys-color-gris-4);
+  --campo-lectura-color-valor: var(--mlt-sys-color-gris-1);
+  --campo-lectura-font-family: var(--mlt-sys-font-default);
+  --campo-lectura-font-size-etiqueta: var(--mlt-sys-font-size-2);
+  --campo-lectura-font-size-valor: var(--mlt-sys-font-size-4);
+  --campo-lectura-gap: var(--mlt-sys-margin-1);
+
+  display: block;
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--campo-lectura-gap);
+    margin: 0;
+    font-family: var(--campo-lectura-font-family);
+  }
+
+  &__etiqueta {
+    font-size: var(--campo-lectura-font-size-etiqueta);
+    color: var(--campo-lectura-color-etiqueta);
+  }
+
+  &__valor {
+    margin: 0;
+    font-size: var(--campo-lectura-font-size-valor);
+    color: var(--campo-lectura-color-valor);
+  }
+}

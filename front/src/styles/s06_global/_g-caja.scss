@@ -1,0 +1,23 @@
+@use 'sass:list';
+@use '../s01_utilities' as u;
+
+// La caja del componente: g--border-radius-N, g--border-width-N y g--box-shadow-N, con sus versiones responsivas.
+@include u.con-responsivas using ($sufijo) {
+  @for $i from 1 through list.length(u.$border-radius) {
+    .g--border-radius-#{$i}#{$sufijo} {
+      border-radius: var(--mlt-sys-border-radius-#{$i}) !important;
+    }
+  }
+
+  @for $i from 0 through list.length(u.$widths) - 1 {
+    .g--border-width-#{$i}#{$sufijo} {
+      border-width: var(--mlt-sys-width-#{$i}) !important;
+    }
+  }
+
+  @for $i from 0 through list.length(u.$box-shadows) - 1 {
+    .g--box-shadow-#{$i}#{$sufijo} {
+      box-shadow: var(--mlt-sys-box-shadow-#{$i}) !important;
+    }
+  }
+}

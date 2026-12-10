@@ -1,0 +1,34 @@
+<mlt-pagina>
+  <div class="l-flex l-flex--align-items-center l-flex--gap-3">
+    <div class="l-flex__area--grow1">
+      <mlt-titulo
+        tamanyo-xl
+        titulo="Comunidades autónomas"
+        icono="map"
+        descripcion="Las comunidades autónomas de España."
+      />
+    </div>
+    <button class="c-boton" type="button" (click)="nueva()">Nuevo</button>
+  </div>
+
+  <mlt-mensajes [mensajes]="mensajes()" />
+
+  <mlt-recurso [recurso]="recursoListado">
+    <mlt-tabla pulsable (filaPulsada)="abrir($event)">
+      <mlt-columna campo="codigo" titulo="Código" />
+      <mlt-columna campo="nombre" titulo="Nombre" destacada />
+      <mlt-columna campo="acciones" titulo="" accion>
+        <ng-template let-fila>
+          <button
+            class="c-boton c-boton--funcion-peligrosa c-boton--importancia-terciaria c-boton--size-s"
+            type="button"
+            [attr.aria-label]="'Borrar ' + fila.nombre"
+            (click)="borrar(fila)"
+          >
+            <mat-icon aria-hidden="true">delete</mat-icon>
+          </button>
+        </ng-template>
+      </mlt-columna>
+    </mlt-tabla>
+  </mlt-recurso>
+</mlt-pagina>

@@ -1,0 +1,12 @@
+// Deja un área pegada a la izquierda y otra a la derecha.
+.l-extremo {
+  display: flex;
+
+  &__area-izquierda {
+    margin-right: auto;
+  }
+
+  &__area-derecha {
+    margin-left: auto;
+  }
+}

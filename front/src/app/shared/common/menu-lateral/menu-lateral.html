@@ -1,0 +1,12 @@
+<mat-nav-list class="c-menu-lateral">
+  <a
+    mat-list-item
+    routerLink="/comunidades-autonomas"
+    routerLinkActive
+    #activo="routerLinkActive"
+    [activated]="activo.isActive"
+  >
+    <mat-icon matListItemIcon>map</mat-icon>
+    <span matListItemTitle>Comunidades autónomas</span>
+  </a>
+</mat-nav-list>

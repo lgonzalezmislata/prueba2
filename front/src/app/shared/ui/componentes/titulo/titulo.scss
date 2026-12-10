@@ -1,0 +1,52 @@
+.c-titulo {
+  // Tokens de diseño
+  --titulo-color: var(--mlt-sys-color-gris-1);
+  --titulo-color-icono: var(--mlt-sys-color-principal-5);
+  --titulo-color-descripcion: var(--mlt-sys-color-gris-4);
+  --titulo-font-family: var(--mlt-sys-font-default);
+  --titulo-font-size-normal: var(--mlt-sys-font-size-7);
+  --titulo-font-size-xl: var(--mlt-sys-font-size-10);
+  --titulo-font-size-descripcion: var(--mlt-sys-font-size-4);
+  --titulo-gap: var(--mlt-sys-margin-3);
+  --titulo-gap-textos: var(--mlt-sys-margin-1);
+
+  // Estado privado: por defecto, tamaño normal
+  --titulo-privateState-font-size: var(--titulo-font-size-normal);
+
+  display: flex;
+  align-items: center;
+  gap: var(--titulo-gap);
+
+  &--xl {
+    --titulo-privateState-font-size: var(--titulo-font-size-xl);
+  }
+
+  &__icono {
+    flex: none;
+    width: var(--titulo-privateState-font-size);
+    height: var(--titulo-privateState-font-size);
+    font-size: var(--titulo-privateState-font-size);
+    color: var(--titulo-color-icono);
+  }
+
+  &__textos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--titulo-gap-textos);
+  }
+
+  &__titulo {
+    margin: 0;
+    font-family: var(--titulo-font-family);
+    font-size: var(--titulo-privateState-font-size);
+    font-weight: bold;
+    color: var(--titulo-color);
+  }
+
+  &__descripcion {
+    margin: 0;
+    font-family: var(--titulo-font-family);
+    font-size: var(--titulo-font-size-descripcion);
+    color: var(--titulo-color-descripcion);
+  }
+}

@@ -1,0 +1,20 @@
+<mlt-dialogo [titulo]="data.titulo">
+  @if (modo() === 'lectura') {
+    <mlt-campo-lectura etiqueta="Código" [valor]="data.comunidadAutonoma?.codigo" />
+    <mlt-campo-lectura etiqueta="Nombre" [valor]="data.comunidadAutonoma?.nombre" />
+    <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-3">
+      <button class="c-boton c-boton--importancia-terciaria" type="button" (click)="cerrar()">Cerrar</button>
+      <button class="c-boton" type="button" (click)="editar()">Editar</button>
+    </div>
+  } @else {
+    <form class="l-flex l-flex--direction-column" [formGroup]="formulario" (ngSubmit)="guardar()">
+      <mlt-campo-edicion etiqueta="Código" [control]="formulario.controls.codigo" />
+      <mlt-campo-edicion etiqueta="Nombre" [control]="formulario.controls.nombre" />
+      <mlt-mensajes [mensajes]="mensajes()" />
+      <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-3">
+        <button class="c-boton c-boton--importancia-terciaria" type="button" (click)="cancelar()">Cancelar</button>
+        <button class="c-boton" type="submit" [disabled]="guardando()">Guardar</button>
+      </div>
+    </form>
+  }
+</mlt-dialogo>

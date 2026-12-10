@@ -1,0 +1,18 @@
+@use 'variables' as v;
+
+// Genera su contenido una vez para la clase base y otra por cada breakpoint de $breakpoints, dentro de su
+// media query y con el sufijo escapado (\@tablet, \@desktop...). Primero van las clases base y después las
+// responsivas: todas llevan !important y, si fuera al revés, la base ganaría a la versión con sufijo.
+//
+//   @include con-responsivas using ($sufijo) {
+//     .g--x#{$sufijo} { ... }
+//   }
+@mixin con-responsivas {
+  @content('');
+
+  @each $nombre, $ancho in v.$breakpoints {
+    @media (min-width: $ancho) {
+      @content('\\@#{$nombre}');
+    }
+  }
+}

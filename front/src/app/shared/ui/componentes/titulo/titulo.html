@@ -1,0 +1,13 @@
+@if (icono()) {
+  <mat-icon class="c-titulo__icono" aria-hidden="true">{{ icono() }}</mat-icon>
+}
+<div class="c-titulo__textos">
+  @if (tamanyoXl()) {
+    <h1 class="c-titulo__titulo">{{ titulo() }}</h1>
+  } @else {
+    <h2 class="c-titulo__titulo">{{ titulo() }}</h2>
+  }
+  @if (descripcion()) {
+    <p class="c-titulo__descripcion">{{ descripcion() }}</p>
+  }
+</div>

@@ -1,0 +1,43 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.form-field-overrides(
+    (
+      // Forma y grosor del borde
+      outlined-container-shape: var(--mlt-sys-border-radius-3),
+      filled-container-shape: var(--mlt-sys-border-radius-3),
+      outlined-outline-width: var(--mlt-sys-width-1),
+      outlined-focus-outline-width: var(--mlt-sys-width-2),
+
+      // Colores del borde según el estado
+      outlined-outline-color: var(--mlt-sys-color-gris-6),
+      outlined-hover-outline-color: var(--mlt-sys-color-gris-2),
+      outlined-focus-outline-color: var(--mlt-sys-color-principal-5),
+      outlined-error-outline-color: var(--mlt-sys-color-peligroso-5),
+      outlined-error-hover-outline-color: var(--mlt-sys-color-peligroso-3),
+      outlined-error-focus-outline-color: var(--mlt-sys-color-peligroso-5),
+      outlined-disabled-outline-color: var(--mlt-sys-color-gris-7),
+
+      // Colores del texto
+      outlined-input-text-color: var(--mlt-sys-color-gris-1),
+      outlined-input-text-placeholder-color: var(--mlt-sys-color-gris-5),
+      outlined-label-text-color: var(--mlt-sys-color-gris-4),
+      outlined-hover-label-text-color: var(--mlt-sys-color-gris-2),
+      outlined-focus-label-text-color: var(--mlt-sys-color-principal-5),
+      outlined-error-label-text-color: var(--mlt-sys-color-peligroso-5),
+      outlined-error-hover-label-text-color: var(--mlt-sys-color-peligroso-3),
+      outlined-error-focus-label-text-color: var(--mlt-sys-color-peligroso-5),
+      outlined-caret-color: var(--mlt-sys-color-principal-5),
+      outlined-error-caret-color: var(--mlt-sys-color-peligroso-5),
+      error-text-color: var(--mlt-sys-color-peligroso-5),
+
+      // Tipografía
+      container-text-font: var(--mlt-sys-font-default),
+      container-text-size: var(--mlt-sys-font-size-4),
+      outlined-label-text-font: var(--mlt-sys-font-default),
+      outlined-label-text-size: var(--mlt-sys-font-size-4),
+      subscript-text-font: var(--mlt-sys-font-default),
+      subscript-text-size: var(--mlt-sys-font-size-2),
+    )
+  );
+}

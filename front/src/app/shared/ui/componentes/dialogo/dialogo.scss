@@ -1,0 +1,36 @@
+// El marco de todos los diálogos: cabecera con el título y la ×, y la zona de contenido.
+.c-dialogo {
+  // Tokens de diseño
+  --dialogo-color-titulo: var(--mlt-sys-color-gris-1);
+  --dialogo-color-borde: var(--mlt-sys-color-gris-7);
+  --dialogo-font-family: var(--mlt-sys-font-default);
+  --dialogo-font-size-titulo: var(--mlt-sys-font-size-7);
+  --dialogo-gap-cabecera: var(--mlt-sys-margin-4);
+  --dialogo-padding-cabecera: var(--mlt-sys-padding-2) var(--mlt-sys-padding-2) var(--mlt-sys-padding-2)
+    var(--mlt-sys-padding-6);
+  --dialogo-padding-contenido: var(--mlt-sys-padding-6);
+  --dialogo-border-width: var(--mlt-sys-width-1);
+
+  display: block;
+
+  &__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dialogo-gap-cabecera);
+    padding: var(--dialogo-padding-cabecera);
+    border-bottom: var(--dialogo-border-width) solid var(--dialogo-color-borde);
+  }
+
+  &__titulo {
+    margin: 0;
+    font-family: var(--dialogo-font-family);
+    font-size: var(--dialogo-font-size-titulo);
+    font-weight: bold;
+    color: var(--dialogo-color-titulo);
+  }
+
+  &__contenido {
+    padding: var(--dialogo-padding-contenido);
+  }
+}

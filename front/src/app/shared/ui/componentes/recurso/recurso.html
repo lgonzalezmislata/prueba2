@@ -1,0 +1,9 @@
+<mlt-cargando [cargando]="recurso().isLoading()" conservar [mensajes]="mensajes()">
+  @if (recurso().hasValue()) {
+    @if (plantilla(); as plantilla) {
+      <ng-container [ngTemplateOutlet]="plantilla" [ngTemplateOutletContext]="{ $implicit: datos() }" />
+    } @else {
+      <ng-content />
+    }
+  }
+</mlt-cargando>

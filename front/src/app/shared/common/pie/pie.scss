@@ -1,0 +1,4 @@
+// El selector del componente es inline por defecto: se pasa a bloque para que el pie ocupe todo el ancho.
+:host {
+  display: block;
+}

@@ -1,0 +1,29 @@
+.c-mensajes {
+  // Tokens de diseño
+  --mensajes-color-texto: var(--mlt-sys-color-peligroso-2);
+  --mensajes-color-fondo: var(--mlt-sys-color-peligroso-9);
+  --mensajes-color-borde: var(--mlt-sys-color-peligroso-5);
+  --mensajes-font-family: var(--mlt-sys-font-default);
+  --mensajes-font-size: var(--mlt-sys-font-size-3);
+  --mensajes-padding: var(--mlt-sys-padding-3) var(--mlt-sys-padding-4);
+  --mensajes-border-width: var(--mlt-sys-width-1);
+  --mensajes-border-radius: var(--mlt-sys-border-radius-3);
+
+  display: block;
+
+  &__lista {
+    margin: 0;
+    padding: var(--mensajes-padding);
+    list-style-position: inside;
+    font-family: var(--mensajes-font-family);
+    font-size: var(--mensajes-font-size);
+    color: var(--mensajes-color-texto);
+    background-color: var(--mensajes-color-fondo);
+    border: var(--mensajes-border-width) solid var(--mensajes-color-borde);
+    border-radius: var(--mensajes-border-radius);
+  }
+
+  &__mensaje {
+    margin: 0;
+  }
+}

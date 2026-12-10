@@ -1,0 +1,40 @@
+@use 'sass:list';
+@use '../s01_utilities' as u;
+
+// Márgenes y paddings: g--margin-N, g--margin-horizontal-N, g--margin-vertical-N y g--margin-{top|bottom|left|right}-N
+// (y lo mismo con padding), con sus versiones responsivas.
+// Todas llevan !important, así que decide el orden: primero las de los cuatro lados, luego las de horizontal y
+// vertical y al final las de un lado, para que la más concreta gane (g--margin-4 g--margin-top-0).
+@mixin -espaciado($propiedad, $escala, $sufijo) {
+  $n: list.length($escala) - 1;
+
+  @for $i from 0 through $n {
+    .g--#{$propiedad}-#{$i}#{$sufijo} {
+      #{$propiedad}: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+    }
+  }
+
+  @for $i from 0 through $n {
+    .g--#{$propiedad}-horizontal-#{$i}#{$sufijo} {
+      #{$propiedad}-left: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+      #{$propiedad}-right: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+    }
+    .g--#{$propiedad}-vertical-#{$i}#{$sufijo} {
+      #{$propiedad}-top: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+      #{$propiedad}-bottom: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+    }
+  }
+
+  @each $lado in (top, bottom, left, right) {
+    @for $i from 0 through $n {
+      .g--#{$propiedad}-#{$lado}-#{$i}#{$sufijo} {
+        #{$propiedad}-#{$lado}: var(--mlt-sys-#{$propiedad}-#{$i}) !important;
+      }
+    }
+  }
+}
+
+@include u.con-responsivas using ($sufijo) {
+  @include -espaciado(margin, u.$margins, $sufijo);
+  @include -espaciado(padding, u.$paddings, $sufijo);
+}

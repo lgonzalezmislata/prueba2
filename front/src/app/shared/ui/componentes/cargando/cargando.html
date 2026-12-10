@@ -1,0 +1,9 @@
+<div class="c-cargando__barra">
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+  }
+</div>
+<mlt-mensajes [mensajes]="mensajes()" />
+@if (!cargando() || conservar()) {
+  <ng-content />
+}

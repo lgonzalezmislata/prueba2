@@ -1,0 +1,73 @@
+// Contenedor flex: el padre pone el display y los modificadores la dirección, la distribución y el hueco;
+// cada hijo es un área. Solo posiciona: nunca colores ni fuentes.
+.l-flex {
+  display: flex;
+
+  &--direction-row {
+    flex-direction: row;
+  }
+  &--direction-row-reverse {
+    flex-direction: row-reverse;
+  }
+  &--direction-column {
+    flex-direction: column;
+  }
+  &--direction-column-reverse {
+    flex-direction: column-reverse;
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &--justify-content-flex-start {
+    justify-content: flex-start;
+  }
+  &--justify-content-flex-end {
+    justify-content: flex-end;
+  }
+  &--justify-content-center {
+    justify-content: center;
+  }
+  &--justify-content-space-between {
+    justify-content: space-between;
+  }
+  &--justify-content-space-around {
+    justify-content: space-around;
+  }
+  &--justify-content-space-evenly {
+    justify-content: space-evenly;
+  }
+
+  &--align-items-flex-start {
+    align-items: flex-start;
+  }
+  &--align-items-flex-end {
+    align-items: flex-end;
+  }
+  &--align-items-center {
+    align-items: center;
+  }
+  &--align-items-baseline {
+    align-items: baseline;
+  }
+  &--align-items-stretch {
+    align-items: stretch;
+  }
+
+  // El hueco entre áreas: --gap-0 a --gap-10, con los tokens de margen
+  @for $i from 0 through 10 {
+    &--gap-#{$i} {
+      gap: var(--mlt-sys-margin-#{$i});
+    }
+  }
+
+  &__area {
+    // Cuánto del espacio sobrante se queda el área: --grow1 a --grow4
+    @for $i from 1 through 4 {
+      &--grow#{$i} {
+        flex-grow: $i;
+      }
+    }
+  }
+}

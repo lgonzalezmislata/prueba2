@@ -1,0 +1,60 @@
+.c-tabla {
+  // Tokens de diseño
+  --tabla-color-fila-hover: var(--mlt-sys-color-blanco-6);
+  --tabla-color-foco: var(--mlt-sys-color-principal-5);
+  --tabla-color-destacada: var(--mlt-sys-color-gris-1);
+  --tabla-color-secundaria: var(--mlt-sys-color-gris-4);
+  --tabla-color-vacio: var(--mlt-sys-color-gris-4);
+  --tabla-font-size-vacio: var(--mlt-sys-font-size-3);
+  --tabla-padding-vacio: var(--mlt-sys-padding-6);
+  --tabla-ancho-foco: var(--mlt-sys-width-2);
+
+  display: block;
+
+  &__contenedor {
+    overflow-x: auto;
+  }
+
+  &__fila--pulsable {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--tabla-color-fila-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--tabla-ancho-foco) solid var(--tabla-color-foco);
+      outline-offset: calc(-1 * var(--tabla-ancho-foco));
+    }
+  }
+
+  &__celda {
+    &--destacada {
+      font-weight: bold;
+      color: var(--tabla-color-destacada);
+    }
+
+    &--secundaria {
+      color: var(--tabla-color-secundaria);
+    }
+
+    // La columna de acciones solo ocupa lo que miden sus botones y va a la derecha
+    &--accion {
+      width: 1%;
+      white-space: nowrap;
+      text-align: right;
+    }
+  }
+
+  &__accion {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__vacio {
+    padding: var(--tabla-padding-vacio);
+    font-size: var(--tabla-font-size-vacio);
+    text-align: center;
+    color: var(--tabla-color-vacio);
+  }
+}

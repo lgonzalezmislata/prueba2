@@ -1,0 +1,8 @@
+// Los tipos de letra se cargan desde index.html (Roboto y Material Symbols); aquí solo se decide el texto base.
+body {
+  font-family: var(--mlt-sys-font-default);
+  font-size: var(--mlt-sys-font-size-4);
+  color: var(--mlt-sys-color-gris-1);
+  background-color: var(--mlt-sys-color-blanco-9);
+  -webkit-font-smoothing: antialiased;
+}

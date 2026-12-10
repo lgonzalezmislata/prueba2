@@ -1,0 +1,4 @@
+// Referencia a un token de sistema: token('color-principal', 5) -> var(--mlt-sys-color-principal-5)
+@function token($tipo, $indice) {
+  @return var(--mlt-sys-#{$tipo}-#{$indice});
+}

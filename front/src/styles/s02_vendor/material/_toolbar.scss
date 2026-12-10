@@ -1,0 +1,12 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mlt-sys-color-principal-4),
+      container-text-color: var(--mlt-sys-color-blanco-9),
+      title-text-font: var(--mlt-sys-font-default),
+      title-text-size: var(--mlt-sys-font-size-6),
+    )
+  );
+}

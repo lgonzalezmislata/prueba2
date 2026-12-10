@@ -1,0 +1,26 @@
+@use '@angular/material' as mat;
+
+// Los botones de Material (matButton y matIconButton). El botón propio de la app es el bloque c-boton.
+html {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mlt-sys-border-radius-4),
+      outlined-container-shape: var(--mlt-sys-border-radius-4),
+      text-container-shape: var(--mlt-sys-border-radius-4),
+      tonal-container-shape: var(--mlt-sys-border-radius-4),
+      protected-container-shape: var(--mlt-sys-border-radius-4),
+      outlined-outline-width: var(--mlt-sys-width-1),
+      filled-horizontal-padding: var(--mlt-sys-padding-6),
+      outlined-horizontal-padding: var(--mlt-sys-padding-6),
+      tonal-horizontal-padding: var(--mlt-sys-padding-6),
+      protected-horizontal-padding: var(--mlt-sys-padding-6),
+    )
+  );
+
+  @include mat.icon-button-overrides(
+    (
+      container-shape: var(--mlt-sys-border-radius-4),
+      icon-color: var(--mlt-sys-color-gris-4),
+    )
+  );
+}

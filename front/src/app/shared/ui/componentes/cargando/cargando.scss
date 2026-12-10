@@ -1,0 +1,14 @@
+.c-cargando {
+  // Tokens de diseño
+  --cargando-alto-barra: var(--mlt-sys-width-3);
+  --cargando-gap: var(--mlt-sys-margin-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--cargando-gap);
+
+  // Reserva el hueco de la barra para que el contenido no salte al empezar y acabar de cargar
+  &__barra {
+    min-height: var(--cargando-alto-barra);
+  }
+}

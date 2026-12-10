@@ -1,0 +1,5 @@
+// El selector de un componente es un elemento personalizado (inline por defecto): se pasa a bloque
+// para que ocupe todo el ancho del contenido. El espaciado lo ponen las clases de layout y globales del HTML.
+:host {
+  display: block;
+}

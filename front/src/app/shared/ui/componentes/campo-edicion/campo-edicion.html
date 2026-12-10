@@ -1,0 +1,19 @@
+<mat-form-field appearance="outline" class="c-campo-edicion__campo">
+  <mat-label>{{ etiqueta() }}</mat-label>
+  <input matInput [formControl]="control()" [type]="tipoActual()" />
+  @if (type() === 'password') {
+    <button
+      matIconButton
+      matSuffix
+      type="button"
+      [attr.aria-label]="verContrasenya() ? 'Ocultar la contraseña' : 'Ver la contraseña'"
+      [attr.aria-pressed]="verContrasenya()"
+      (click)="alternarContrasenya()"
+    >
+      <mat-icon>{{ verContrasenya() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+  }
+  @if (mensajeError()) {
+    <mat-error>{{ mensajeError() }}</mat-error>
+  }
+</mat-form-field>

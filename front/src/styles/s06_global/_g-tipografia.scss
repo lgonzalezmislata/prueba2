@@ -1,0 +1,19 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../s01_utilities' as u;
+
+// g--font-size-1 a g--font-size-11 y g--font-sans-serif, g--font-serif, g--font-monospace,
+// cada una con sus versiones @tablet, @desktop y @fulldesktop (siempre después de las base).
+@include u.con-responsivas using ($sufijo) {
+  @for $i from 1 through list.length(u.$font-sizes) {
+    .g--font-size-#{$i}#{$sufijo} {
+      font-size: var(--mlt-sys-font-size-#{$i}) !important;
+    }
+  }
+
+  @each $nombre in map.keys(u.$fuentes) {
+    .g--font-#{$nombre}#{$sufijo} {
+      font-family: var(--mlt-sys-font-#{$nombre}) !important;
+    }
+  }
+}

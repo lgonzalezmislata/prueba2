@@ -1,0 +1,128 @@
+@use 'sass:map';
+@use '../../s01_utilities' as u;
+
+// Los System Tokens --mat-sys-* de Material, apuntando a nuestros tokens --mlt-sys-*. Lo aplica styles.scss con
+// mat.theme-overrides, que ignora sin avisar los nombres que no existen: si se añade uno, comprobar que sale en el CSS.
+
+// Colores (tema claro): --mat-sys-<nombre> -> color de nuestro sistema
+$-colores: (
+  'primary': u.token('color-principal', 5),
+  'on-primary': u.token('color-blanco', 9),
+  'primary-container': u.token('color-principal', 8),
+  'on-primary-container': u.token('color-principal', 1),
+  'primary-fixed': u.token('color-principal', 8),
+  'primary-fixed-dim': u.token('color-principal', 7),
+  'on-primary-fixed': u.token('color-principal', 1),
+  'on-primary-fixed-variant': u.token('color-principal', 3),
+  'inverse-primary': u.token('color-principal', 7),
+
+  'secondary': u.token('color-alternativo', 5),
+  'on-secondary': u.token('color-blanco', 9),
+  'secondary-container': u.token('color-alternativo', 8),
+  'on-secondary-container': u.token('color-alternativo', 1),
+  'secondary-fixed': u.token('color-alternativo', 8),
+  'secondary-fixed-dim': u.token('color-alternativo', 7),
+  'on-secondary-fixed': u.token('color-alternativo', 1),
+  'on-secondary-fixed-variant': u.token('color-alternativo', 3),
+
+  // Material tiene un tercer color; el sistema no, así que usa grises
+  'tertiary': u.token('color-gris', 4),
+  'on-tertiary': u.token('color-blanco', 9),
+  'tertiary-container': u.token('color-gris', 8),
+  'on-tertiary-container': u.token('color-gris', 1),
+  'tertiary-fixed': u.token('color-gris', 8),
+  'tertiary-fixed-dim': u.token('color-gris', 7),
+  'on-tertiary-fixed': u.token('color-gris', 1),
+  'on-tertiary-fixed-variant': u.token('color-gris', 3),
+
+  'error': u.token('color-peligroso', 5),
+  'on-error': u.token('color-blanco', 9),
+  'error-container': u.token('color-peligroso', 8),
+  'on-error-container': u.token('color-peligroso', 1),
+
+  'background': u.token('color-blanco', 9),
+  'on-background': u.token('color-gris', 1),
+  'surface': u.token('color-blanco', 9),
+  'surface-bright': u.token('color-blanco', 9),
+  'surface-dim': u.token('color-blanco', 4),
+  'surface-container-lowest': u.token('color-blanco', 9),
+  'surface-container-low': u.token('color-blanco', 8),
+  'surface-container': u.token('color-blanco', 7),
+  'surface-container-high': u.token('color-blanco', 6),
+  'surface-container-highest': u.token('color-blanco', 5),
+  'surface-variant': u.token('color-blanco', 5),
+  'surface-tint': u.token('color-principal', 5),
+  'on-surface': u.token('color-gris', 1),
+  'on-surface-variant': u.token('color-gris', 4),
+  'inverse-surface': u.token('color-gris', 2),
+  'inverse-on-surface': u.token('color-blanco', 9),
+
+  'outline': u.token('color-gris', 5),
+  'outline-variant': u.token('color-gris', 7),
+  'shadow': u.token('color-gris', 1),
+  'scrim': u.token('color-gris', 1)
+);
+
+// Tipografía: estilo de Material -> índice del token de tamaño de letra (--mlt-sys-font-size-N)
+$-estilos-tipograficos: (
+  'display-large': 11,
+  'display-medium': 10,
+  'display-small': 9,
+  'headline-large': 9,
+  'headline-medium': 8,
+  'headline-small': 7,
+  'title-large': 6,
+  'title-medium': 4,
+  'title-small': 3,
+  'body-large': 4,
+  'body-medium': 3,
+  'body-small': 2,
+  'label-large': 3,
+  'label-medium': 2,
+  'label-small': 1
+);
+
+// Solo se cambian la fuente y el tamaño; el grosor, el interlineado y el espaciado de letras son los de Material.
+// El atajo --mat-sys-<estilo> (el de `font:`) se rehace con la fuente y el tamaño nuevos.
+$-tipografia: ();
+@each $estilo, $tamanyo in $-estilos-tipograficos {
+  $-tipografia: map.merge(
+    $-tipografia,
+    (
+      '#{$estilo}-font': u.token('font', 'default'),
+      '#{$estilo}-size': u.token('font-size', $tamanyo),
+      '#{$estilo}': (
+        var(--mat-sys-#{$estilo}-weight) u.token('font-size', $tamanyo) / var(--mat-sys-#{$estilo}-line-height)
+          u.token('font', 'default')
+      )
+    )
+  );
+}
+
+// Sombras: los seis niveles de elevación de Material son nuestros --mlt-sys-box-shadow-0 a -5
+$-elevacion: (
+  'level0': u.token('box-shadow', 0),
+  'level1': u.token('box-shadow', 1),
+  'level2': u.token('box-shadow', 2),
+  'level3': u.token('box-shadow', 3),
+  'level4': u.token('box-shadow', 4),
+  'level5': u.token('box-shadow', 5)
+);
+
+// Esquinas: nuestras cuatro escalas de border-radius. Lo más redondo de Material (extra-large y full) usa el mayor.
+$-esquinas: (
+  'corner-none': 0,
+  'corner-extra-small': u.token('border-radius', 1),
+  'corner-small': u.token('border-radius', 2),
+  'corner-medium': u.token('border-radius', 3),
+  'corner-large': u.token('border-radius', 4),
+  'corner-extra-large': u.token('border-radius', 4),
+  'corner-full': u.token('border-radius', 4),
+  'corner-extra-small-top': u.token('border-radius', 1) u.token('border-radius', 1) 0 0,
+  'corner-large-top': u.token('border-radius', 4) u.token('border-radius', 4) 0 0,
+  'corner-large-start': u.token('border-radius', 4) 0 0 u.token('border-radius', 4),
+  'corner-large-end': 0 u.token('border-radius', 4) u.token('border-radius', 4) 0,
+  'corner-extra-large-top': u.token('border-radius', 4) u.token('border-radius', 4) 0 0
+);
+
+$sistema-material: map.merge(map.merge(map.merge($-colores, $-tipografia), $-elevacion), $-esquinas);

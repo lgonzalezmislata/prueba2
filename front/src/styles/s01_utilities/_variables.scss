@@ -1,0 +1,64 @@
+// Las variables del sistema de diseño. Cambiar el tema (colores, fuentes, escalas) toca solo este fichero:
+// de aquí salen los tokens --mlt-sys-* (s03_base/_system-tokens.scss) y las globales g-- (s06_global).
+
+// Colores: con el nombre de cómo son. Cada gama va del tono más oscuro (1) al más claro (9).
+// azul, rojo, naranja, verde, amarillo y gris siguen las escalas 900 a 100 de Tailwind; 'blanco' son
+// los blancos y grises casi blancos de las superficies, hasta el blanco puro del tono 9.
+$colores: (
+  'gris': (#171717, #262626, #404040, #525252, #737373, #a3a3a3, #d4d4d4, #e5e5e5, #f5f5f5),
+  'blanco': (#d9d9d9, #dfdfdf, #e5e5e5, #eaeaea, #efefef, #f3f3f3, #f7f7f7, #fbfbfb, #ffffff),
+  'rojo': (#82181a, #9f0712, #c10007, #e7000b, #fb2c36, #ff6467, #ffa2a2, #ffc9c9, #ffe2e2),
+  'naranja': (#7e2a0c, #9f2d00, #ca3500, #f54900, #ff6900, #ff8904, #ffb86a, #ffd6a7, #ffedd4),
+  'verde': (#0d542b, #016630, #008236, #00a63e, #00c950, #05df72, #7bf1a8, #b9f8cf, #dcfce7),
+  'azul': (#1c398e, #193cb8, #1447e6, #155dfc, #2b7fff, #51a2ff, #8ec5ff, #bedbff, #dbeafe),
+  'amarillo': (#733e0a, #894b00, #a65f00, #d08700, #f0b100, #fdc700, #ffdf20, #fff085, #fef9c2)
+);
+
+// Colores semánticos: con el nombre de para qué se usan. Cada tono apunta al mismo tono de una gama.
+$colores-semanticos: (
+  'principal': 'azul',
+  'alternativo': 'naranja',
+  'peligroso': 'rojo'
+);
+
+// Fuentes
+$familia-sans: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+$familia-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+$familia-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+$fuentes: (
+  'sans-serif': $familia-sans,
+  'serif': $familia-serif,
+  'monospace': $familia-monospace
+);
+$fuente-default: 'sans-serif';
+
+// Tamaños de letra: de 10px a 30px, de 2 en 2 (--mlt-sys-font-size-1 a -11)
+$font-sizes: (10px, 12px, 14px, 16px, 18px, 20px, 22px, 24px, 26px, 28px, 30px);
+
+// Márgenes y paddings: de 0 a 40px, de 4 en 4 (--mlt-sys-margin-0 a -10)
+$margins: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
+$paddings: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
+
+// Redondeo de esquinas (--mlt-sys-border-radius-1 a -4)
+$border-radius: (1px, 2px, 4px, 6px);
+
+// Anchos de línea (--mlt-sys-width-0 a -11). Se usan como grosor de borde: width-1 es el borde fino.
+$widths: (0px, 1px, 2px, 3px, 4px, 6px, 8px, 12px, 16px, 24px, 32px, 40px);
+
+// Sombras, de menor a mayor elevación (--mlt-sys-box-shadow-0 a -5)
+$box-shadows: (
+  none,
+  (0 1px 2px 0 rgba(0, 0, 0, 0.2), 0 1px 3px 0 rgba(0, 0, 0, 0.12)),
+  (0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 6px 0 rgba(0, 0, 0, 0.12)),
+  (0 4px 6px -2px rgba(0, 0, 0, 0.2), 0 8px 12px 0 rgba(0, 0, 0, 0.14)),
+  (0 6px 8px -3px rgba(0, 0, 0, 0.2), 0 12px 18px 2px rgba(0, 0, 0, 0.14)),
+  (0 8px 10px -4px rgba(0, 0, 0, 0.2), 0 16px 28px 4px rgba(0, 0, 0, 0.16))
+);
+
+// Breakpoints de las globales responsivas: anchos mínimos de @tablet, @desktop y @fulldesktop
+$breakpoints: (
+  'tablet': 576px,
+  'desktop': 768px,
+  'fulldesktop': 992px
+);

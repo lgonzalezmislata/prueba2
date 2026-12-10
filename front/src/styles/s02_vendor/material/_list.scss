@@ -1,0 +1,20 @@
+@use '@angular/material' as mat;
+
+// El menú lateral (mat-nav-list)
+html {
+  @include mat.list-overrides(
+    (
+      list-item-container-shape: var(--mlt-sys-border-radius-3),
+      list-item-container-color: transparent,
+      list-item-label-text-color: var(--mlt-sys-color-gris-1),
+      list-item-label-text-font: var(--mlt-sys-font-default),
+      list-item-label-text-size: var(--mlt-sys-font-size-4),
+      list-item-leading-icon-color: var(--mlt-sys-color-gris-4),
+      list-item-hover-state-layer-color: var(--mlt-sys-color-gris-1),
+      list-item-focus-state-layer-color: var(--mlt-sys-color-gris-1),
+      list-item-selected-container-color: var(--mlt-sys-color-principal-9),
+      active-indicator-color: var(--mlt-sys-color-principal-9),
+      active-indicator-shape: var(--mlt-sys-border-radius-3),
+    )
+  );
+}

@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+// Que el marco ocupe al menos toda la pantalla, para que el pie quede abajo aunque la página sea corta.
+.c-main-layout {
+  min-height: 100vh;
+
+  // El cuerpo (menú + contenido) se estira entre la cabecera y el pie.
+  &__cuerpo {
+    min-height: 0;
+  }
+
+  // El menú no se encoge: la página se lleva el espacio que sobra.
+  &__menu {
+    flex-shrink: 0;
+    border-right: var(--mlt-sys-width-1) solid var(--mlt-sys-color-gris-7);
+  }
+
+  // min-width: 0 deja que el contenido (tablas anchas) se encoja en vez de desbordar el marco.
+  &__contenido {
+    min-width: 0;
+  }
+}

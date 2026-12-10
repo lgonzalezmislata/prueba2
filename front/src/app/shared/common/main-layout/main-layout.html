@@ -1,0 +1,16 @@
+<div class="c-main-layout l-flex l-flex--direction-column">
+  <div class="l-flex__area">
+    <mlt-cabecera />
+  </div>
+  <div class="l-flex__area l-flex__area--grow1 c-main-layout__cuerpo l-flex l-flex--direction-row">
+    <div class="l-flex__area c-main-layout__menu g--background-color-blanco-8">
+      <mlt-menu-lateral />
+    </div>
+    <main class="l-flex__area l-flex__area--grow1 c-main-layout__contenido">
+      <router-outlet />
+    </main>
+  </div>
+  <div class="l-flex__area">
+    <mlt-pie />
+  </div>
+</div>
