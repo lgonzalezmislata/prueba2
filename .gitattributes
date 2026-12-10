@@ -1,0 +1,4 @@
+# Los scripts bash se rompen con finales de línea CRLF ($'\r': command not found),
+# así que siempre con LF, aunque en Windows git tenga core.autocrlf=true.
+*.sh text eol=lf
+.claude/skills/do-agent-progress/agent-progress/bin/agent-progress text eol=lf
