@@ -54,10 +54,13 @@ Persona usuaria → features/ → api/ → HTTP (REST) → Controller → UseCas
 
 - **`app/api/` refleja los controllers Java del back**: una carpeta por controller, en kebab-case y sin el sufijo `Controller` (`ComunidadAutonomaController` → `api/comunidad-autonoma/`). Dentro van el servicio `<controller>-api.ts` y los `.model.ts` de lo que devuelve.
 - **Las URLs las monta `api/`**: `api.ts` define la URL base `API_BASE_URL` y la función `apiUrl()`, que construye la URL de cada endpoint. Los servicios de `api/` no escriben URLs a mano.
-- **Los métodos de los servicios devuelven `httpResource`**: es lo que reciben las páginas a través de `mlt-recurso`, que muestra la carga, los errores y los datos.
+- **Las lecturas de los servicios devuelven `httpResource`**: es lo que reciben las páginas a través de `mlt-recurso`, que muestra la carga, los errores y los datos. Las escrituras (crear, modificar, borrar) devuelven un `Observable` de `HttpClient`.
 - **El contrato son los DTO públicos de los módulos**: lo que el back devuelve es lo que los módulos exponen en su API pública; los `.model.ts` de `api/` son su reflejo en TypeScript. El front no conoce nada del `internal` de ningún módulo.
+- **Estados, errores y CORS** (el cuerpo `{"mensajes": [...]}` de los errores, por ejemplo) están en [la API REST](api.md).
 
 ## La sesión
+
+Hoy no hay sesión: el front no tiene `core/` ni login, y el back no comprueba accesos (ver [la API](api.md)). Lo que sigue es cómo está diseñada la sesión:
 
 La sesión de la persona usuaria la lleva el front, en `core/auth/`:
 

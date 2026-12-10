@@ -1,5 +1,5 @@
 ---
-description: Cómo se crean y se abren los diálogos, con el marco mlt-dialogo, los servicios con ConfiguracionDialogo y dónde va cada fichero.
+description: Cómo se crean y se abren los diálogos, con el marco mlt-dialogo, los servicios con ConfiguracionDialogo, lo que devuelve cada tipo de diálogo y dónde va cada fichero.
 ---
 
 # Los diálogos
@@ -29,6 +29,7 @@ Y según lo que haga el diálogo, el servicio devuelve una cosa u otra:
 
 - **Si solo muestra información** (avisa de algo, da un detalle): devuelve el **`MatDialogRef`**, por si quien lo llama quiere cerrarlo desde código.
 - **Si pregunta** (confirmar antes de borrar): devuelve una **`Promise<boolean>`** con `firstValueFrom(referencia.afterClosed())`, que es `true` **solo si se pulsa Aceptar** (Cancelar, la ×, Escape o el fondo dan `false`).
+- **Si recoge datos** (un formulario que guarda lo que se escribe): devuelve una **`Promise<T | null>`** con lo guardado, o `null` si se cierra sin guardar. Hay que acabar el `firstValueFrom(referencia.afterClosed())` con **`|| null`**: la × de `mlt-dialogo` (un `mat-dialog-close` sin valor) y el fondo cierran con `''` o `undefined`, que de otro modo llegarían a quien llama como si fueran datos. Quien llama solo actúa si recibe algo distinto de `null`. El diálogo hace él mismo lo que guarda (la llamada a `api/`) y, si el back rechaza los datos, no se cierra y enseña los mensajes. Un ejemplo real es [DialogoComunidadAutonomaService](/front/src/app/features/comunidad-autonoma/dialogos/dialogo-comunidad-autonoma/dialogo-comunidad-autonoma-service.ts), cuyo diálogo, además, tiene dos modos (lectura y edición) dentro de la misma ventana (ADR-02 de [las decisiones del front](ADR.md)).
 
 ## Ejemplo: diálogo de mensaje
 
@@ -283,7 +284,7 @@ Un diálogo son dos piezas en una misma carpeta, con su componente de contenido 
 | **Reutilizable** (lo abre cualquier parte de la app) | `shared/ui/dialogos/<nombre>/` |
 | **De una funcionalidad** (solo lo usa esa funcionalidad) | `features/<funcionalidad>/dialogos/<nombre>/` |
 
-Los ejemplos de arriba (`dialogo-mensaje` y `dialogo-confirmar`), que sirven a cualquier pantalla, van en `shared/ui/dialogos/`; un diálogo que solo abre el formulario de municipios iría en `features/municipio/dialogos/`.
+Los ejemplos de arriba (`dialogo-mensaje` y `dialogo-confirmar`), que sirven a cualquier pantalla, van en `shared/ui/dialogos/`; un diálogo que solo abre el formulario de municipios iría en `features/municipio/dialogos/`, como el real de las comunidades autónomas, en `features/comunidad-autonoma/dialogos/`.
 
 ---
 

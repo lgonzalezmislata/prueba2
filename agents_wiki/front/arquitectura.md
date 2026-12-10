@@ -10,6 +10,8 @@ El árbol dice dónde va cada cosa y las reglas de importación dicen quién pue
 
 Los ejemplos son de una app de **mantenimiento de comunidades autónomas y municipios**: su API Java tiene `ComunidadAutonomaController` y `MunicipioController`, y su menú tiene **Comunidades autónomas** y **Municipios**.
 
+El front real del proyecto está en [/front](/front) y sigue esta estructura, pero sin sesión: no tiene `core/` ni pantalla de login, y el `app.config.ts` y el `app.routes.ts` reales no llevan `authInterceptor` ni guards. Tampoco hay municipios todavía, y su única funcionalidad, `comunidad-autonoma`, sigue el [ADR-02](ADR.md): una sola página, el listado, con el detalle, el alta y la edición en un diálogo, así que no tiene páginas de formulario ni de ficha como las del árbol de ejemplo.
+
 ## El árbol de front/src
 
 Los nombres entre `<>` son huecos: `<funcionalidad>` es el nombre de la funcionalidad, `<controller>` el del controller Java y `<nombre>` el del componente.
@@ -106,7 +108,7 @@ api/
 ```
 
 - **`api.ts`**: la URL base `API_BASE_URL`, la función `apiUrl()`, que monta todas las URL de la API, y `mensajesError()`, que saca los mensajes de una respuesta de error. Los servicios de `api/` no escriben URLs a mano.
-- **Cada carpeta de controller** tiene el servicio `<controller>-api.ts`, su test `<controller>-api.spec.ts` y los `.model.ts` de lo que devuelve. Cada método del servicio devuelve un **`httpResource`**, que es lo que recibe `mlt-recurso` en la página:
+- **Cada carpeta de controller** tiene el servicio `<controller>-api.ts`, su test `<controller>-api.spec.ts` y los `.model.ts` de lo que devuelve. Las **lecturas** del servicio devuelven un **`httpResource`**, que es lo que recibe `mlt-recurso` en la página; las **escrituras** (crear, modificar, borrar) usan `HttpClient` y devuelven un `Observable`, porque un `httpResource` es solo de lectura. Tras escribir, la página recarga el recurso con `reload()`:
 
   ```typescript
   // MunicipioController
@@ -263,7 +265,7 @@ No hay un componente propio por cada componente de Material. Se crea un `mlt-*` 
 | `mlt-dialogo` | `mat-dialog-close` | El marco de todos los diálogos: título y botón de cerrar |
 | `mlt-titulo`, `mlt-texto`, `mlt-mensajes`, `mlt-campo-lectura` | HTML propio | Material no tiene nada parecido |
 
-**Nunca se envuelve sin aportar**: un `mlt-icono` que por dentro es un `mat-icon` solo esconde la API de Material. Por eso `mat-icon` se usa directamente en todas las plantillas. La excepción que sí se programa es el **botón** (`<button boton>`): no usa `matButton`, tiene su propio CSS con BEM y tokens, porque es el bloque con el que se construye el sistema de diseño; cómo se hace, en [los tokens del sistema de diseño](sistema-diseno/tokens.md).
+**Nunca se envuelve sin aportar**: un `mlt-icono` que por dentro es un `mat-icon` solo esconde la API de Material. Por eso `mat-icon` se usa directamente en todas las plantillas. La excepción que sí se programa es el **botón**: no usa `matButton`, tiene su propio CSS con BEM y tokens, porque es el bloque con el que se construye el sistema de diseño; cómo se hace, en [los tokens del sistema de diseño](sistema-diseno/tokens.md). En el front real es solo CSS, el bloque `c-boton` (`<button class="c-boton">`, en `src/styles/s04_components/_c-boton.scss`), y es el que usan los botones de `features/`.
 
 En las plantillas de `features/` solo aparecen dos etiquetas de Material: **`mat-icon` y `mat-progress-bar`**. Todo lo demás llega ya envuelto en un `mlt-*`. Esta es la página entera del listado de municipios:
 
@@ -279,6 +281,8 @@ En las plantillas de `features/` solo aparecen dos etiquetas de Material: **`mat
   </mlt-recurso>
 </mlt-pagina>
 ```
+
+Cómo le llegan los datos a la tabla desde `mlt-recurso`, y cómo se hace una columna de acciones, en [mlt-recurso y mlt-tabla](recurso-y-tabla.md).
 
 ## Quién usa a quién
 

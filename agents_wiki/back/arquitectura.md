@@ -12,6 +12,8 @@ Cada módulo reúne el código de una capacidad concreta y limita cómo pueden u
 
 Hay **un paquete por capacidad de negocio** directamente bajo el paquete base de la aplicación. En una tienda serían `catalog`, `orders`, `users` y `shipping`; con base `com.example.store`, Spring Modulith detecta cada paquete hijo directo (`com.example.store.catalog`, `com.example.store.orders`...) como un módulo.
 
+Los ejemplos de esta página usan una tienda; el módulo real del proyecto es `comunidadautonoma`, en [/back/src/main/java/com/example/prueba2/comunidadautonoma](/back/src/main/java/com/example/prueba2/comunidadautonoma), y sigue esta misma estructura.
+
 La estructura de un módulo, tomando el catálogo como ejemplo:
 
 ```

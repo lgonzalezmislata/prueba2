@@ -68,6 +68,26 @@ Se mantienen **dos flujos de entrada separados**:
 - Cuando varios flujos necesitan la misma operación, esa **operación baja al servicio**, que es quien la comparte con todos los flujos de entrada.
 - El servicio queda con las **invariantes que valen siempre**, sin depender de un contexto de usuario.
 
+## ADR-04 · Los datos viven en memoria, sin base de datos
+
+### Contexto
+
+El back tiene que ofrecer ya el CRUD de comunidades autónomas, pero todavía no hay base de datos. La aplicación definitiva la tendrá, así que lo que se haga ahora no puede obligar a reescribir el módulo cuando llegue.
+
+### Decisión
+
+El repositorio de `comunidadautonoma` guarda los datos en un mapa en memoria (`ConcurrentHashMap`, por código) y arranca con los 19 registros del INE, escritos en la propia clase. Está en `internal/persistence` ([ComunidadAutonomaRepositoryImpl](/back/src/main/java/com/example/prueba2/comunidadautonoma/internal/persistence/ComunidadAutonomaRepositoryImpl.java)) y implementa la interfaz `ComunidadAutonomaRepository` de `internal/domain`: el servicio, los casos de uso y el controller no saben cómo se guardan los datos.
+
+### Alternativas descartadas
+
+- **Empezar ya con base de datos y Flyway para cargar las tablas**: es más de lo que pide este paso y añadiría dependencias, esquema y migraciones antes de que haga falta.
+
+### Consecuencias
+
+- Cuando llegue la base de datos, solo cambia `internal/persistence` y la carga inicial de los datos; el resto del módulo no se toca.
+- Los datos se pierden al reiniciar el back: cada arranque vuelve a los 19 registros iniciales.
+- La regla «una comunidad solo se borra si no tiene provincias» no puede comprobarse hasta que existan las provincias, así que hoy `ComunidadAutonomaService.borrar` no comprueba nada más.
+
 ---
 
 Fuentes:
