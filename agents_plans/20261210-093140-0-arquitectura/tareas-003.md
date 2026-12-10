@@ -1,0 +1,72 @@
+---
+description: Documenta el sistema de diseño como tema dentro del cliente, con BEM, tokens, globales, layout, carpetas de SASS y Material.
+---
+
+# Fase 3 · Diseño (dentro de cliente)
+
+Crea el tema `front/sistema-diseno/` dentro de la wiki del front: las carpetas de SASS, BEM, tokens, globales, layouts y la personalización de Angular Material. Mismas reglas de formato que las fases anteriores. El tema es cerrado: `index.md` solo enlaza su `TEMA.md`, y las páginas del tema no aparecen en el index.
+
+- [ ] Crear `/agents_wiki/front/sistema-diseno/TEMA.md`, la entrada del tema.
+  - `description`: El sistema de diseño propio, con las carpetas de SASS, BEM, tokens, globales, layouts y la personalización de Angular Material.
+  - Tras el título, un índice de todos los ficheros del tema, cada uno con una frase de lo que contiene (las páginas del tema no se entienden sin leerlo antes).
+- [ ] Crear `/agents_wiki/front/sistema-diseno/estructura-carpetas.md`, el mapa de los estilos.
+  - `description`: Las seis carpetas de src/styles, qué va en cada una y cómo las carga Angular.
+  - Contenido, del apunte «Sistema de diseño: Estructura de carpetas»:
+    - Las seis carpetas se crean siempre, aunque alguna quede solo con su `_index.scss` vacío; llevan delante una `s` y un número que fija el orden (la `s` hace falta porque SASS no admite nombres que empiezan por número al hacer `@use`).
+    - `s01_utilities` (herramientas de SASS, no genera CSS): `_variables.scss` con los mapas y listas (`$colores`, `$font-sizes`, `$margins`, `$paddings`, `$breakpoints`...), `_functions.scss`, `_mixins.scss` y `_index.scss` con los `@forward`.
+    - `s02_vendor` (CSS de librerías de terceros): con Angular Material, la subcarpeta `material/`, que es la que decide el aspecto de la app: `_sistema.scss` con el mapa `$sistema-material` (los System Tokens `--mat-sys-*` con nuestros tokens) y un fichero por cada componente de Material que se use (`_card.scss`, `_table.scss`...); los ficheros que genera `ng generate @angular/material:theme-color` van aquí y no se cargan.
+    - `s03_base`: `_system-tokens.scss` (el `:root` con los `--mlt-sys-*`, generados con bucles desde `_variables.scss`), `_reset.scss` y `_typography.scss`.
+    - `s04_components` (bloques `c-` que no son de Angular), `s05_layouts` (bloques `l-`) y `s06_global` (un fichero por tipo de modificador global `g--`; las versiones responsivas en el mismo fichero, siempre después de las base).
+    - `styles.scss` carga las carpetas con `@use` en el orden del CSS final; `s01_utilities` no se carga sola, pero el tema de Material la usa como `u`. Con Angular el CSS lo genera `ng serve`/`ng build`: no hay `npx sass` ni `styles.css`, y el `ng add @angular/material` escribe su código al principio de `styles.scss` (los `@use` propios quedan encima).
+    - El `.scss` de un componente importa las utilidades con la ruta larga (`../../../../../styles/s01_utilities/index`). Un componente se hace de una de las dos formas, no de las dos: solo CSS (fichero en `s04`/`s05`, se usa con su clase) o componente de Angular (carpeta en `app/`, con su propio `.scss`).
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-estructura-carpetas
+- [ ] Crear `/agents_wiki/front/sistema-diseno/bem.md`, cómo se nombran las clases.
+  - `description`: BEM, bloques, elementos y modificadores con los prefijos c-, l- y el modificador global g--.
+  - Contenido, del apunte «Sistema de diseño: BEM»:
+    - Bloque / Elemento / Modificador: bloque `c-` (componente visual) o `l-` (layout, solo coloca a otros), elemento `bloque__elemento`, modificador `bloque--modificador` y `bloque__elemento--modificador`.
+    - Reglas: en cada tag solo una clase de bloque o de elemento; los elementos van dentro de un tag de tipo bloque; los modificadores son solo del bloque o elemento al que pertenecen; el modificador global `g--` (dos guiones) se puede usar con cualquier componente.
+    - Con SASS: un fichero por bloque y un único `.c-xxx` con los elementos y modificadores anidados con el selector padre `&`.
+    - Los peligros: no nombrar el contenido (es `c-dato` con `__valor` y `__etiqueta`, no `c-ventas`) y no crear dos elementos que son el mismo (un solo elemento con un modificador).
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-bem
+- [ ] Crear `/agents_wiki/front/sistema-diseno/tokens.md`, los valores del sistema.
+  - `description`: Tokens de sistema --mlt-sys-*, tokens de diseño por componente y estado privado, y quién cambia a quién.
+  - Contenido, del apunte «Sistema de diseño: Tokens»:
+    - Tokens de sistema (`--mlt-sys-*`): variables CSS globales que usan todos los componentes; los colores van por nombre (`--mlt-sys-color-azul-*`...) y los semánticos por uso (`principal`, `alternativo`, `peligroso`, cada tono apunta al mismo tono de una gama); además fuentes, `font-size-1..11`, `margin-0..10`, `padding-0..10`, `border-radius` y `width`. Se generan con bucles SASS desde `_variables.scss` en `s03_base/_system-tokens.scss`.
+    - Tokens de diseño (`--<componente>-*`): las decisiones del diseñador sobre el componente, un valor cada uno, por defecto un token de sistema (`--boton-color-normal: var(--mlt-sys-color-principal-5)`).
+    - Estado privado (`--<componente>-privateState-*`): cómo está el componente ahora; su valor depende de los modificadores y solo los modificadores lo cambian. Las propiedades CSS solo usan el estado y los tokens; un token tiene un único valor (tres tamaños → tres tokens); `:hover` funciona como un modificador más.
+    - La comparación con Angular Material (`--mat-sys-primary` ↔ `--mlt-sys-color-principal-5`, mixins de overrides ↔ redefinir tokens).
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-tokens
+- [ ] Crear `/agents_wiki/front/sistema-diseno/globales.md`, los modificadores globales.
+  - `description`: Los utility classes g-- que cambian una sola cosa con tokens y sus versiones responsivas.
+  - Contenido, del apunte «Sistema de diseño: Globales»:
+    - Qué son: clases que se usan con cualquier componente y cambian una única cosa usando tokens de sistema, con `!important` (evitan el `style` en el HTML y permiten ser responsivas).
+    - Se generan con bucles SASS desde los mapas de `_variables.scss` (`$font-sizes`, `$margins`, `$paddings`, `$colores`...) en `s06_global`; clases por propiedad completa, horizontal/vertical y por lado.
+    - Responsivas: el sufijo `@tablet`, `@desktop` y `@fulldesktop` (576/768/992 del mapa `$breakpoints`), dentro de su media query y siempre después de las clases base (si van antes, gana la base).
+    - Las cuatro técnicas responsivas (interno/externo × fluido/escalonado) y que la normal es Externo/Escalonado.
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-globales
+- [ ] Crear `/agents_wiki/front/sistema-diseno/layout.md`, los bloques que colocan.
+  - `description`: Los bloques de layout l- con padre y áreas, l-flex y l-columns y sus reglas.
+  - Contenido, del apunte «Sistema de diseño: Layout»:
+    - Siempre dos elementos: el padre (el bloque `l-`) y sus hijos, las áreas (`__area` o `__area-YYYY`).
+    - El CSS solo posiciona (y a veces da tamaño); nunca colores ni fuentes; un área puede contener otro bloque de layout o un componente.
+    - `l-flex` (dirección, justify-content, `__area--grow2`) y `l-columns` (de 1 a 12 columnas generadas con `@for`, `__area--span2`), escritos con SASS y `&`.
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:sistema-diseno-layout
+- [ ] Crear `/agents_wiki/front/sistema-diseno/material-tokens.md`, cómo se personaliza Material.
+  - `description`: Personalización de Angular Material con Design Tokens, System Tokens, el tema y las paletas.
+  - Contenido, del apunte «Angular: Personalizando Material (Tokens)»:
+    - Design Tokens por componente (`--mat-<componente>-*`): se cambian con los mixins `mat.<componente>-overrides(...)`; la pestaña styling de cada componente en la documentación los lista con su valor por defecto.
+    - System Tokens (`--mat-sys-*`): variables globales que afectan a todos los componentes y son el valor por defecto de cada Design Token.
+    - El tema va siempre en `styles.scss`, nunca en el `.scss` de un componente. En este proyecto, tras `mat.theme` se aplica `mat.theme-overrides(vendor.$sistema-material)`: la paleta que obliga a pedir `mat.theme` no se ve en ningún sitio, los colores se cambian en `s01_utilities/_variables.scss` y `_sistema.scss` pone los System Tokens de Material a nuestros tokens `--mlt-sys-*`.
+    - Paletas con `ng generate @angular/material:theme-color` en `src/styles/s02_vendor/material/`: la versión CSS sirve solo para consultar los System Tokens (no se carga) y la SASS genera `$primary-palette` y `$tertiary-palette`.
+    - Nunca se cambian las clases internas de Material (`.mdc-*`, `.mat-mdc-*`): todo con los `*-overrides`.
+  - Fuente: https://logongas.es/doku.php?id=clase:daw:diw:angular-material-tokens
+- [ ] Crear `/agents_wiki/front/sistema-diseno/glosario.md`.
+  - `description`: Las palabras del sistema de diseño y qué significan.
+  - Un término por línea, en orden alfabético: **Área** (cada hijo de un bloque de layout), **Bloque** (la clase BEM de un componente o layout, con prefijo `c-` o `l-`), **Breakpoint** (tablet 576px, desktop 768px, fulldesktop 992px), **Elemento** (la parte de un bloque, `bloque__elemento`), **Estado privado** (las variables `--<c>-privateState-*` que dependen de los modificadores), **Modificador** (la clase `--x` que cambia un bloque o elemento), **Modificador global** (la clase `g--` usable con cualquier componente), **Token de diseño** (la decisión del diseñador sobre un componente, `--<c>-*`), **Token de sistema** (la variable global `--mlt-sys-*`), **Utility class** (sinónimo de modificador global).
+- [ ] Crear `/agents_wiki/front/sistema-diseno/ADR.md`.
+  - `description`: Decisiones del sistema de diseño y por qué.
+  - ADR-01 · Todos los valores del CSS van con tokens. Contexto: los números mágicos en el CSS y el `style` en el HTML no limitan las opciones ni permiten temas. Decisión: tokens de sistema `--mlt-sys-*` más tokens de diseño y estado privado por componente, igual que hace Angular Material con `--mat-sys-*`. Alternativas descartadas: valores directos y estilos en línea. Consecuencias: cambiar el tema toca solo `s01_utilities/_variables.scss`.
+  - ADR-02 · Material se personaliza con mat.theme y *-overrides, nunca con sus clases internas. Contexto: las clases internas (`.mdc-*`, `.mat-mdc-*`) cambian entre versiones y el estilo deja de funcionar sin avisar. Decisión: los `mat.<componente>-overrides` en `s02_vendor/material/` y `mat.theme-overrides` con `$sistema-material`. Alternativas descartadas: tocar clases internas o editar el `theme.css` generado. Consecuencias: el aspecto de la app se decide en `s02_vendor/material/` y sobrevive a las actualizaciones de Material.
+  - ADR-03 · Un componente con interfaz es de Angular o es solo CSS, no las dos. Contexto: mantener el bloque `c-` en SASS y a la vez el componente de Angular duplica el estilo. Decisión: o fichero en `s04`/`s05` usado con su clase, o carpeta de componente en `app/` con su propio `.scss`. Alternativas descartadas: mantener las dos versiones del mismo componente. Consecuencias: la clase BEM y el selector `mlt-*` no conviven para lo mismo.
+- [ ] Actualizar `/agents_wiki/index.md`: en la sección `## Front`, añadir una línea que enlaza `front/sistema-diseno/TEMA.md` con la frase de su frontmatter. Ninguna página de dentro del tema va en el index.
+- [ ] Comprobar que la wiki queda completa y correcta: leer `/agents_wiki/index.md` entero y verificar que lista todas las páginas (Común, Back y Front, con el tema solo por su `TEMA.md`) y que las frases coinciden con los frontmatter; que el `TEMA.md` tiene el índice de todos los ficheros del tema; que cada página empieza con frontmatter YAML válido (solo `description`) y lleva título `# `; que no hay `[[wikilinks]]`; que los glosarios están en orden alfabético; y que los ADR son correlativos dentro de cada fichero. No hay código que compilar: la wiki es solo Markdown.
