@@ -1,0 +1,11 @@
+---
+description: Entorno listo para compilar y pasar los e2e (JDK en /usr/lib/jvm y navegador de Playwright del proyecto), campo «Buscar» en el listado con sus tests y lanzar la app para verlo funcionar.
+---
+
+# Fase 1 · Entorno y funcionalidad
+
+- [ ] Preparar el entorno (esta tarea pide expresamente cambiar `scripts/`): en `scripts/lib/comun.sh`, que `preparar_java` busque el JDK que pide el back también en `/usr/lib/jvm/java-<versión>-openjdk*` (además de en `/opt/java`); en `preparar_front`, que tras el `npm ci` se instale el chromium de la versión de `@playwright/test` del proyecto (`npx playwright install chromium` en `front/`) y, si la carpeta de `PLAYWRIGHT_BROWSERS_PATH` no se puede escribir, se use `~/.cache/ms-playwright` exportando esa variable. Comprobar con `just build`, `just start`, `just info` (todo `running`) y `just test-online-slow`, que tiene que pasar con los 6 tests que ya hay.
+- [ ] Campo «Buscar» en `comunidad-autonoma-listado`: un campo de texto con la etiqueta accesible «Buscar» entre el título y la tabla, y a su lado el botón «Borrar búsqueda» (con `aria-label`, visible solo si hay texto) que lo vacía. La tabla recibe un `computed` que filtra el valor de `recursoListado` por nombre, sin distinguir mayúsculas ni tildes. Si hay texto y no coincide ninguna, en lugar de la tabla sale «Ninguna comunidad coincide con «<texto>».». Al recargar el recurso (crear, editar, borrar) se mantiene el filtro. Usar los componentes de `shared/ui` y el sistema de diseño; si hace falta un campo de búsqueda reutilizable, crearlo en `shared/ui` como `mlt-*`.
+- [ ] Tests unitarios de la página: filtra por una parte del nombre, sin mayúsculas ni tildes, enseña el mensaje sin resultados y «Borrar búsqueda» vuelve a enseñar todas. `just test-offline-fast` en verde.
+- [ ] Lanzar la app y verla funcionar: `just stop`, `just build` y `just start` (con el código nuevo), la URL con `just info`, y con `playwright-cli` abrir «Comunidades autónomas» y comprobar a mano los cuatro escenarios de [`spec/escenarios.md`](spec/escenarios.md) y que no hay `console.error`. Dejar la app arrancada. Si algo no funciona, arreglarlo y repetir.
+- [ ] Actualizar la wiki (lo que dice «Documentación» en [tareas.md](tareas.md)).
