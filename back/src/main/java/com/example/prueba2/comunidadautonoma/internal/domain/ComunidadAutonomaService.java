@@ -48,8 +48,7 @@ public class ComunidadAutonomaService {
     /** Cambia solo el nombre de la comunidad con ese código; el código no se modifica. */
     public ComunidadAutonoma modificar(String codigo, String nombre) {
         ComunidadAutonoma existente = obtener(codigo);
-        validarNombre(nombre);
-        return existente;
+        return repository.save(new ComunidadAutonoma(existente.codigo(), validarNombre(nombre)));
     }
 
     public void borrar(String codigo) {
