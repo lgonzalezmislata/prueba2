@@ -24,7 +24,7 @@ Todo el mantenimiento se hace desde una sola pantalla, «Comunidades autónomas�
 
 - **Ver**: la pantalla enseña la lista completa, con el código y el nombre de cada comunidad.
 - **Consultar**: pulsar una comunidad abre una ventana con su código y su nombre. Desde ella, «Editar» pasa a modificar el nombre (el código no se puede tocar) y «Guardar» deja el cambio en la lista; «Cancelar» vuelve a ver la comunidad sin cambiar nada.
-- **Crear**: «Nuevo» abre una ventana para escribir el código y el nombre.
+- **Crear**: «Nueva comunidad» abre una ventana para escribir el código y el nombre.
 - **Borrar**: cada comunidad tiene un botón de borrar que antes pide confirmación.
 - **Errores**: si el back rechaza lo que se ha escrito (un código mal formado o ya en uso, por ejemplo), la ventana no se cierra y enseña el motivo para poder corregirlo; si rechaza un borrado, el motivo sale sobre la lista.
 

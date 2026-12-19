@@ -39,8 +39,8 @@ Una pantalla de mantenimiento (ver, crear, modificar y borrar los elementos de u
 
 Cada funcionalidad de mantenimiento tiene **una sola página, el listado**, y todo lo demás ocurre sin salir de ella:
 
-- **El listado**: una tabla con `mlt-recurso` y `mlt-tabla pulsable`, un botón «Nuevo» y, en cada fila, un botón de borrar. Borrar pide confirmación con `DialogoConfirmarService` y, al terminar, la página recarga el recurso para que la tabla refleje el cambio. Si el borrado falla, los mensajes del back salen en un `mlt-mensajes` de la página.
-- **Un único diálogo de dos modos, lectura y edición**, para el detalle, crear y editar. Pulsar una fila lo abre en lectura, con «Cerrar» y «Editar»; «Editar» pasa a edición dentro de la misma ventana y «Cancelar» vuelve a la lectura. «Nuevo» lo abre directamente en edición. El diálogo guarda él mismo con el servicio de `api/`, y si el back rechaza los datos **no se cierra** y enseña sus mensajes con `mlt-mensajes`.
+- **El listado**: una tabla con `mlt-recurso` y `mlt-tabla pulsable`, un botón «Nueva comunidad» y, en cada fila, un botón de borrar. Borrar pide confirmación con `DialogoConfirmarService` y, al terminar, la página recarga el recurso para que la tabla refleje el cambio. Si el borrado falla, los mensajes del back salen en un `mlt-mensajes` de la página.
+- **Un único diálogo de dos modos, lectura y edición**, para el detalle, crear y editar. Pulsar una fila lo abre en lectura, con «Cerrar» y «Editar»; «Editar» pasa a edición dentro de la misma ventana y «Cancelar» vuelve a la lectura. «Nueva comunidad» lo abre directamente en edición. El diálogo guarda él mismo con el servicio de `api/`, y si el back rechaza los datos **no se cierra** y enseña sus mensajes con `mlt-mensajes`.
 - **El diálogo solo se abre desde su servicio** (como dice [Los diálogos](dialogos.md)), que devuelve el elemento guardado o `null` si se cierra sin guardar; el listado recarga solo cuando recibe un elemento. Como conoce el modelo, vive en `features/<funcionalidad>/dialogos/`.
 
 ### Alternativas descartadas
