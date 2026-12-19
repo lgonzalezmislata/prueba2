@@ -1,1 +1,7 @@
 __pycache__/
+.run/
+.env
+test-results/
+playwright-report/
+blob-report/
+.playwright-cli/
