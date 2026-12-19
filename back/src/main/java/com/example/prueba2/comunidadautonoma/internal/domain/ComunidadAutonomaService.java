@@ -22,14 +22,11 @@ public class ComunidadAutonomaService {
 
     /** Todas las comunidades, ordenadas por código. */
     public List<ComunidadAutonoma> listar() {
-        return repository.findAll().stream()
-                .sorted(Comparator.comparing(ComunidadAutonoma::codigo))
-                .toList();
+        return repository.findAll().stream().sorted(Comparator.comparing(ComunidadAutonoma::codigo)).toList();
     }
 
     public ComunidadAutonoma obtener(String codigo) {
-        return repository.findByCodigo(codigo)
-                .orElseThrow(() -> new ComunidadAutonomaNoEncontradaException(codigo));
+        return repository.findByCodigo(codigo).orElseThrow(() -> new ComunidadAutonomaNoEncontradaException(codigo));
     }
 
     public ComunidadAutonoma crear(ComunidadAutonoma comunidadAutonoma) {
@@ -51,7 +48,8 @@ public class ComunidadAutonomaService {
     /** Cambia solo el nombre de la comunidad con ese código; el código no se modifica. */
     public ComunidadAutonoma modificar(String codigo, String nombre) {
         ComunidadAutonoma existente = obtener(codigo);
-        return repository.save(new ComunidadAutonoma(existente.codigo(), validarNombre(nombre)));
+        validarNombre(nombre);
+        return existente;
     }
 
     public void borrar(String codigo) {
