@@ -14,7 +14,7 @@ import { DialogoConfirmarService } from '../../../../shared/ui/dialogos/dialogo-
 import { MltPagina } from '../../../../shared/ui/layout/mlt-pagina/mlt-pagina';
 import { DialogoComunidadAutonomaService } from '../../dialogos/dialogo-comunidad-autonoma/dialogo-comunidad-autonoma-service';
 
-// Listado de comunidades autónomas: pulsar una fila abre su detalle, «Nuevo» abre el alta y cada fila se puede borrar.
+// Listado de comunidades autónomas: pulsar una fila abre su detalle, «Nueva comunidad» abre el alta y cada fila se puede borrar.
 // Tras escribir (crear, editar o borrar) se recarga el recurso del listado.
 @Component({
   imports: [MltPagina, Titulo, Mensajes, Recurso, Tabla, Columna, MatIcon],

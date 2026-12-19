@@ -68,7 +68,7 @@ describe('ComunidadAutonomaListado', () => {
 
   const filas = () => Array.from(elemento.querySelectorAll<HTMLElement>('tr.c-tabla__fila'));
   const botonNuevo = () =>
-    Array.from(elemento.querySelectorAll<HTMLElement>('button')).find((b) => b.textContent?.trim() === 'Nuevo')!;
+    Array.from(elemento.querySelectorAll<HTMLElement>('button')).find((b) => b.textContent?.trim() === 'Nueva comunidad')!;
   const botonBorrar = (indice: number) => filas()[indice].querySelector<HTMLElement>('button[aria-label^="Borrar"]')!;
 
   it('pinta una fila por comunidad con su código y su nombre', async () => {
@@ -115,7 +115,7 @@ describe('ComunidadAutonomaListado', () => {
     expect(filas()[0].textContent).toContain('Andalucía (nuevo)');
   });
 
-  it('«Nuevo» abre el diálogo en modo crear', async () => {
+  it('«Nueva comunidad» abre el diálogo en modo crear', async () => {
     await crear();
 
     botonNuevo().click();
