@@ -37,10 +37,10 @@ test.describe('Comunidades autónomas', () => {
     const segunda = `Segunda ${marca}`;
     let codigo = '';
 
-    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nuevo» y la tabla con «Código» y «Nombre»', async () => {
+    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nueva comunidad» y la tabla con «Código» y «Nombre»', async () => {
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1, name: 'Comunidades autónomas' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Nuevo' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Nueva comunidad' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Código' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Nombre' })).toBeVisible();
     });
@@ -64,7 +64,7 @@ test.describe('Comunidades autónomas', () => {
     });
 
     await test.step('Crear «Primera» con el código libre → el diálogo se cierra y la tabla muestra la fila', async () => {
-      await page.getByRole('button', { name: 'Nuevo' }).click();
+      await page.getByRole('button', { name: 'Nueva comunidad' }).click();
       const dialogo = page.getByRole('dialog', { name: 'Nueva comunidad autónoma' });
       await expect(dialogo).toBeVisible();
       await dialogo.getByRole('textbox', { name: 'Código' }).fill(codigo);
@@ -80,7 +80,7 @@ test.describe('Comunidades autónomas', () => {
     });
 
     await test.step('Intentar crear «Segunda» con el mismo código → el diálogo sigue abierto con el mensaje de código repetido', async () => {
-      await page.getByRole('button', { name: 'Nuevo' }).click();
+      await page.getByRole('button', { name: 'Nueva comunidad' }).click();
       const dialogo = page.getByRole('dialog', { name: 'Nueva comunidad autónoma' });
       await expect(dialogo).toBeVisible();
       await dialogo.getByRole('textbox', { name: 'Código' }).fill(codigo);

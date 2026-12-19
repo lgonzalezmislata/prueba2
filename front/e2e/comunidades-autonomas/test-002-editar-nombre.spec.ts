@@ -36,10 +36,10 @@ test.describe('Comunidades autónomas', () => {
     nombreEditado = `Editada ${marca}`;
     let codigo = '';
 
-    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nuevo» y la tabla con «Código» y «Nombre»', async () => {
+    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nueva comunidad» y la tabla con «Código» y «Nombre»', async () => {
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1, name: 'Comunidades autónomas' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Nuevo' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Nueva comunidad' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Código' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Nombre' })).toBeVisible();
     });
@@ -62,8 +62,8 @@ test.describe('Comunidades autónomas', () => {
       await expect(page.getByRole('row').filter({ hasText: nombreEditado })).toHaveCount(0);
     });
 
-    await test.step('Pulsar «Nuevo», escribir código y nombre original y pulsar «Guardar» → el diálogo se cierra y la tabla muestra la fila', async () => {
-      await page.getByRole('button', { name: 'Nuevo' }).click();
+    await test.step('Pulsar «Nueva comunidad», escribir código y nombre original y pulsar «Guardar» → el diálogo se cierra y la tabla muestra la fila', async () => {
+      await page.getByRole('button', { name: 'Nueva comunidad' }).click();
       const dialogo = page.getByRole('dialog', { name: 'Nueva comunidad autónoma' });
       await expect(dialogo).toBeVisible();
       await dialogo.getByRole('textbox', { name: 'Código' }).fill(codigo);

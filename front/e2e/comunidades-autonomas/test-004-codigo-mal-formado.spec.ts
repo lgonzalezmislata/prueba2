@@ -10,10 +10,10 @@ test.describe('Comunidades autónomas', () => {
   test('test-004-codigo-mal-formado', async ({ page }) => {
     const nombre = `Rechazada ${Date.now()}`;
 
-    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nuevo» y la tabla con «Código» y «Nombre», sin la fila rechazada', async () => {
+    await test.step('Abrir la aplicación → se ve el encabezado, el botón «Nueva comunidad» y la tabla con «Código» y «Nombre», sin la fila rechazada', async () => {
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1, name: 'Comunidades autónomas' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Nuevo' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Nueva comunidad' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Código' })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: 'Nombre' })).toBeVisible();
       // La tabla se rellena después del encabezado: se espera a que haya filas antes de comprobar que no existe la fila.
@@ -21,8 +21,8 @@ test.describe('Comunidades autónomas', () => {
       await expect(page.getByRole('row').filter({ hasText: nombre })).toHaveCount(0);
     });
 
-    await test.step('Pulsar «Nuevo» → se abre «Nueva comunidad autónoma» con los campos vacíos y «Cancelar» y «Guardar»', async () => {
-      await page.getByRole('button', { name: 'Nuevo' }).click();
+    await test.step('Pulsar «Nueva comunidad» → se abre «Nueva comunidad autónoma» con los campos vacíos y «Cancelar» y «Guardar»', async () => {
+      await page.getByRole('button', { name: 'Nueva comunidad' }).click();
       const dialogo = page.getByRole('dialog', { name: 'Nueva comunidad autónoma' });
       await expect(dialogo).toBeVisible();
       await expect(dialogo.getByRole('textbox', { name: 'Código' })).toHaveValue('');
